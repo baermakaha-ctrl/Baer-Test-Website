@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baer Necessities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: "#F2EEE4",
+          ink: "#15130F",
+          bronze: "#6B5A42",
+          fog: "#A6A095",
+        },
+        fontFamily: {
+          display: ["Archivo Black", "sans-serif"],
+          sans: ["Inter", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { background: #F2EEE4; }
+  .scramble { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    #shader-canvas { display: none; }
+  }
+</style>
+</head>
+<body class="bg-cream overflow-x-hidden">
+
+<section class="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+  <div id="shader-container" class="absolute inset-0 w-full h-full"></div>
+  <div class="absolute inset-0 bg-cream/70"></div>
+
+  <div class="relative z-10 flex flex-col items-center text-center px-6">
+    <h1 id="headline" class="scramble font-display text-ink leading-[0.9] tracking-tight whitespace-pre" style="font-size: clamp(1.7rem, 8.5vw, 7rem);">&nbsp;</h1>
+    <p id="tagline" class="scramble font-sans text-fog mt-6 tracking-wide whitespace-pre" style="font-size: clamp(0.7rem, 2.6vw, 1.25rem);">&nbsp;</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js"></script>
+<script>
+(function initShader() {
+  const container = document.getElementById("shader-container");
+  const THREE = window.THREE;
+
+  const camera = new THREE.Camera();
+  camera.position.z = 1;
+  const scene = new THREE.Scene();
+  const geometry = new THREE.PlaneBufferGeometry(2, 2);
+
+  const uniforms = {
+    time: { type: "f", value: 1.0 },
+    resolution: { type: "v2", value: new THREE.Vector2() },
+  };
+
+  const vertexShader = `
+    void main() {
+      gl_Position = vec4( position, 1.0 );
+    }
+  `;
+
+  const fragmentShader = `
+    precision highp float;
+    uniform vec2 resolution;
+    uniform float time;
+
+    float random (vec2 st) {
+      return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+    }
+
+    void main(void) {
+      vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+
+      vec2 fMosaicScal = vec2(4.0, 2.0);
+      vec2 vScreenSize = vec2(256.0, 256.0);
+      uv.x = floor(uv.x * vScreenSize.x / fMosaicScal.x) / (vScreenSize.x / fMosaicScal.x);
+      uv.y = floor(uv.y * vScreenSize.y / fMosaicScal.y) / (vScreenSize.y / fMosaicScal.y);
+
+      float t = time * 0.04 + random(vec2(uv.x, 0.0)) * 0.4;
+      float lineWidth = 0.0009;
+
+      float intensity = 0.0;
+      for (int i = 0; i < 5; i++) {
+        intensity += lineWidth * float(i*i) / abs(fract(t - 0.01 + float(i) * 0.01) * 1.0 - length(uv));
+      }
+
+      // Brand-only palette: blend between cream (#F2EEE4) and bronze/ink based on intensity
+      vec3 cream = vec3(0.949, 0.933, 0.894);
+      vec3 bronze = vec3(0.420, 0.353, 0.259);
+      vec3 ink = vec3(0.082, 0.075, 0.059);
+
+      float m = clamp(intensity * 1.4, 0.0, 1.0);
+      vec3 color = mix(cream, bronze, m);
+      color = mix(color, ink, clamp(intensity - 0.6, 0.0, 1.0) * 0.5);
+
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `;
+
+  const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });
+  const mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+
+  const renderer = new THREE.WebGLRenderer();
+  renderer.setPixelRatio(window.devicePixelRatio);
+  container.appendChild(renderer.domElement);
+
+  function onResize() {
+    const rect = container.getBoundingClientRect();
+    renderer.setSize(rect.width, rect.height);
+    uniforms.resolution.value.x = renderer.domElement.width;
+    uniforms.resolution.value.y = renderer.domElement.height;
+  }
+  onResize();
+  window.addEventListener("resize", onResize);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    uniforms.time.value += 0.04;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+<script>
+const RANDOM_CHARS = "_!X$0-+*#";
+function getRandomChar(prevChar) {
+  let char;
+  do {
+    char = RANDOM_CHARS[Math.floor(Math.random() * RANDOM_CHARS.length)];
+  } while (char === prevChar);
+  return char;
+}
+
+function scrambleReveal(el, text, speed, delay) {
+  setTimeout(() => {
+    let phase = "phase1";
+    let step = 0;
+    const totalChars = text.length;
+
+    function renderPhase1() {
+      const maxSteps = totalChars * 2;
+      const currentLength = Math.min(step + 1, totalChars);
+      const chars = [];
+      for (let i = 0; i < currentLength; i++) {
+        chars.push(getRandomChar(chars[i - 1]));
+      }
+      for (let i = currentLength; i < totalChars; i++) chars.push(" ");
+      el.textContent = chars.join("");
+
+      if (step < maxSteps - 1) {
+        step++;
+      } else {
+        phase = "phase2";
+        step = 0;
+      }
+    }
+
+    function renderPhase2() {
+      const revealedCount = Math.floor(step / 2);
+      const chars = [];
+      for (let i = 0; i < revealedCount && i < totalChars; i++) chars.push(text[i]);
+      if (revealedCount < totalChars) {
+        chars.push(step % 2 === 0 ? "_" : getRandomChar());
+      }
+      for (let i = chars.length; i < totalChars; i++) chars.push(getRandomChar());
+      el.textContent = chars.join("");
+
+      if (step < totalChars * 2 - 1) {
+        step++;
+      } else {
+        el.textContent = text;
+        clearInterval(interval);
+      }
+    }
+
+    const interval = setInterval(() => {
+      if (phase === "phase1") renderPhase1();
+      else renderPhase2();
+    }, speed);
+  }, delay);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  scrambleReveal(document.getElementById("headline"), "BAER NECESSITIES", 28, 200);
+  scrambleReveal(document.getElementById("tagline"), "Web Design, Refined to Its Necessities.", 20, 1400);
+});
+</script>
+
+</body>
+</html>

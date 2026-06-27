@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beach Point Capital | Disciplined, Opportunistic Credit Investing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: "#21293E", deep: "#171D2C" },
+          gold: { DEFAULT: "#E6D593", deep: "#96751F" },
+          cream: "#F7F6F2",
+        },
+        fontFamily: {
+          sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
+  body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+  ::selection { background-color: #E6D593; color: #21293E; }
+
+  .accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .accordion-item.is-open .accordion-panel {
+    /* max-height is set inline via JS to the panel's measured scrollHeight */
+  }
+  .accordion-chevron { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  .accordion-item.is-open .accordion-chevron { transform: rotate(180deg); }
+  .accordion-item.is-open .accordion-title { color: #E6D593; }
+  .accordion-item.is-open .accordion-number { color: rgba(255,255,255,0.55); }
+
+  #mobile-menu { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  #mobile-menu.is-open { transform: translateX(0); }
+
+  .hamburger-line { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease; }
+  #menu-toggle.is-open .hamburger-line-1 { transform: translateY(5px) rotate(45deg); }
+  #menu-toggle.is-open .hamburger-line-2 { opacity: 0; }
+  #menu-toggle.is-open .hamburger-line-3 { transform: translateY(-5px) rotate(-45deg); }
+</style>
+</head>
+<body class="bg-white text-navy antialiased">
+
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-4 sm:py-6">
+      <a href="#top" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold rounded-sm">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" class="text-white">
+          <path d="M9 9.5 L13 5.5 L17 9.5 V11 H9 Z" fill="currentColor" />
+          <rect x="10.2" y="11" width="5.6" height="3.6" fill="currentColor" />
+          <rect x="11.1" y="11.8" width="1.6" height="1" fill="#21293E" />
+          <rect x="13.3" y="11.8" width="1.6" height="1" fill="#21293E" />
+          <path d="M15.6 12.6 L24 10.8 L15.6 9.4 Z" fill="currentColor" opacity="0.55" />
+          <rect x="8" y="14.6" width="10" height="1.6" fill="currentColor" />
+          <path d="M6.6 21 L9.4 16.2 H16.6 L19.4 21 Z" fill="currentColor" />
+        </svg>
+        <span class="text-white font-semibold text-[15px] sm:text-lg tracking-tight">Beach Point Capital</span>
+      </a>
+
+      <button
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gold flex items-center justify-center hover:bg-white transition-colors duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-90 [transition-property:background-color,transform] [transition-duration:300ms,150ms]"
+      >
+        <span class="relative w-5 h-3 block">
+          <span class="hamburger-line hamburger-line-1 absolute left-0 top-0 w-5 h-[1.5px] bg-navy"></span>
+          <span class="hamburger-line hamburger-line-2 absolute left-0 top-1/2 -translate-y-1/2 w-5 h-[1.5px] bg-navy"></span>
+          <span class="hamburger-line hamburger-line-3 absolute left-0 bottom-0 w-5 h-[1.5px] bg-navy"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile / overlay nav -->
+  <nav id="mobile-menu" class="fixed inset-0 z-40 bg-navy translate-x-full" aria-hidden="true">
+    <div class="h-full flex flex-col justify-center px-6 sm:px-16">
+      <ul class="space-y-5 sm:space-y-6">
+        <li><a href="#about" class="nav-link inline-block text-white text-3xl sm:text-5xl font-light tracking-tight hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">About</a></li>
+        <li><a href="#strategies" class="nav-link inline-block text-white text-3xl sm:text-5xl font-light tracking-tight hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">Strategies</a></li>
+        <li><a href="#capabilities" class="nav-link inline-block text-white text-3xl sm:text-5xl font-light tracking-tight hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">Team</a></li>
+        <li><a href="#news" class="nav-link inline-block text-white text-3xl sm:text-5xl font-light tracking-tight hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">News</a></li>
+        <li><a href="#contact" class="nav-link inline-block text-white text-3xl sm:text-5xl font-light tracking-tight hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">Contact</a></li>
+      </ul>
+      <div class="mt-14 sm:mt-16 flex flex-wrap gap-x-3 gap-y-2 text-white/40 text-xs sm:text-sm uppercase tracking-[0.15em]">
+        <span>Los Angeles</span><span class="text-white/20">—</span>
+        <span>New York</span><span class="text-white/20">—</span>
+        <span>London</span><span class="text-white/20">—</span>
+        <span>Dublin</span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative min-h-screen flex flex-col justify-end overflow-hidden">
+      <img
+        src="https://placehold.co/1200x1600/161d2e/2c3550?text=City+Skyline+%E2%80%94+Dusk"
+        alt="City skyline at dusk"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/40 to-navy-deep/10"></div>
+      <div class="relative z-10 px-5 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-40">
+        <h1 class="text-white font-semibold text-[2.65rem] sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight max-w-2xl">
+          Embracing complexity, unlocking potential
+        </h1>
+        <p class="mt-7 flex flex-wrap gap-x-2.5 gap-y-1 text-white/60 text-[13px] sm:text-sm uppercase tracking-[0.15em]">
+          <span>Los Angeles</span><span class="text-white/25">—</span>
+          <span>New York</span><span class="text-white/25">—</span>
+          <span>London</span><span class="text-white/25">—</span>
+          <span>Dublin</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="bg-white">
+      <div class="w-full aspect-[4/3] sm:aspect-[16/6] overflow-hidden">
+        <img
+          src="https://placehold.co/1600x900/c7d2de/21293e?text=Looking+Up+%E2%80%94+Architecture"
+          alt="Looking up at glass skyscrapers"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <div class="max-w-xl">
+          <p class="text-gold-deep text-xs font-semibold uppercase tracking-[0.2em] mb-4">About Beach Point</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug mb-5">
+            Disciplined, opportunistic investing
+          </h2>
+          <p class="text-navy/70 text-[15px] sm:text-base leading-[1.7] mb-7">
+            Beach Point Capital manages over $20 billion in assets, specializing in credit-related investments across private and public markets. We employ a flexible, value-oriented approach to generate sustainable, risk-adjusted returns for our investors.
+          </p>
+          <a href="#capabilities" class="inline-flex items-center gap-2 font-medium text-navy hover:text-gold-deep transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-deep group">
+            Learn more about our firm
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="transition-transform duration-300 group-hover:translate-x-1">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="bg-white px-5 sm:px-8 lg:px-12">
+      <div class="divide-y divide-navy/10 max-w-3xl border-t border-navy/10">
+        <div class="py-10 sm:py-14">
+          <p class="text-gold font-bold text-[3.75rem] sm:text-7xl leading-none tracking-tight">$20+</p>
+          <p class="mt-4 text-navy/60 text-base sm:text-lg">Billion in AUM</p>
+        </div>
+        <div class="py-10 sm:py-14">
+          <p class="text-navy font-bold text-[3.75rem] sm:text-7xl leading-none tracking-tight">$100+</p>
+          <p class="mt-4 text-navy/60 text-base sm:text-lg">Billion in Invested Capital</p>
+        </div>
+        <div class="py-10 sm:py-14">
+          <p class="text-navy font-bold text-[3.75rem] sm:text-7xl leading-none tracking-tight">2009</p>
+          <p class="mt-4 text-navy/60 text-base sm:text-lg">Firm Founded</p>
+        </div>
+        <div class="py-10 sm:py-14">
+          <p class="text-navy font-bold text-[3.75rem] sm:text-7xl leading-none tracking-tight">175+</p>
+          <p class="mt-4 text-navy/60 text-base sm:text-lg">Global Professionals</p>
+        </div>
+      </div>
+      <div class="mt-2 sm:mt-6 w-full aspect-[4/5] sm:aspect-[16/8] overflow-hidden">
+        <img
+          src="https://placehold.co/1600x1400/aebfd1/21293e?text=Skyscraper+%E2%80%94+Looking+Up"
+          alt="Skyscraper viewed from below"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- Capabilities accordion -->
+    <section id="capabilities" class="bg-navy px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div class="max-w-3xl divide-y divide-white/10 border-t border-white/10" id="accordion">
+
+        <div class="accordion-item is-open py-6 sm:py-8" data-index="1">
+          <button class="accordion-trigger w-full flex items-start gap-4 sm:gap-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold rounded-sm" aria-expanded="true">
+            <span class="accordion-number text-gold/55 font-light text-xl sm:text-2xl w-6 shrink-0 transition-colors duration-300">1</span>
+            <span class="flex-1">
+              <span class="accordion-title block text-gold font-semibold text-xl sm:text-2xl tracking-tight transition-colors duration-300">Deal Sourcing</span>
+              <span class="accordion-panel block">
+                <p class="text-white/70 leading-[1.7] text-[15px] sm:text-base mt-4 pr-2 sm:pr-12">
+                  Tap into high-quality deal flow by leveraging our robust network of industry contacts, sponsors, and management teams. The firm's perspective and partnership-driven approach to deal sourcing helps us gain early and proprietary access to a wide range of investment opportunities.
+                </p>
+              </span>
+            </span>
+            <svg class="accordion-chevron shrink-0 mt-1.5 text-white/40" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="accordion-item py-6 sm:py-8" data-index="2">
+          <button class="accordion-trigger w-full flex items-start gap-4 sm:gap-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold rounded-sm" aria-expanded="false">
+            <span class="accordion-number text-white/30 font-light text-xl sm:text-2xl w-6 shrink-0 transition-colors duration-300">2</span>
+            <span class="flex-1">
+              <span class="accordion-title block text-white/80 font-semibold text-xl sm:text-2xl tracking-tight transition-colors duration-300">Industry Specialization</span>
+              <span class="accordion-panel block">
+                <p class="text-white/70 leading-[1.7] text-[15px] sm:text-base mt-4 pr-2 sm:pr-12">
+                  We draw on long-standing relationships and a deep understanding of industry trends across multiple economic cycles. This perspective allows us to capitalize on a wide range of capital structures and identify value where others see only complexity.
+                </p>
+              </span>
+            </span>
+            <svg class="accordion-chevron shrink-0 mt-1.5 text-white/40" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="accordion-item py-6 sm:py-8" data-index="3">
+          <button class="accordion-trigger w-full flex items-start gap-4 sm:gap-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold rounded-sm" aria-expanded="false">
+            <span class="accordion-number text-white/30 font-light text-xl sm:text-2xl w-6 shrink-0 transition-colors duration-300">3</span>
+            <span class="flex-1">
+              <span class="accordion-title block text-white/80 font-semibold text-xl sm:text-2xl tracking-tight transition-colors duration-300">Legal Acumen</span>
+              <span class="accordion-panel block">
+                <p class="text-white/70 leading-[1.7] text-[15px] sm:text-base mt-4 pr-2 sm:pr-12">
+                  Our in-house legal expertise enables sophisticated covenant analysis and deal structuring. We conduct thorough risk assessments at every stage of the investment process to protect and enhance value for our investors.
+                </p>
+              </span>
+            </span>
+            <svg class="accordion-chevron shrink-0 mt-1.5 text-white/40" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="accordion-item py-6 sm:py-8" data-index="4">
+          <button class="accordion-trigger w-full flex items-start gap-4 sm:gap-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold rounded-sm" aria-expanded="false">
+            <span class="accordion-number text-white/30 font-light text-xl sm:text-2xl w-6 shrink-0 transition-colors duration-300">4</span>
+            <span class="flex-1">
+              <span class="accordion-title block text-white/80 font-semibold text-xl sm:text-2xl tracking-tight transition-colors duration-300">Operational Capabilities</span>
+              <span class="accordion-panel block">
+                <p class="text-white/70 leading-[1.7] text-[15px] sm:text-base mt-4 pr-2 sm:pr-12">
+                  We take an active approach to portfolio management, providing strategic guidance and operational improvements alongside flexible capital solutions. Our hands-on involvement helps portfolio companies navigate complexity and unlock potential.
+                </p>
+              </span>
+            </span>
+            <svg class="accordion-chevron shrink-0 mt-1.5 text-white/40" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="accordion-item py-6 sm:py-8" data-index="5">
+          <button class="accordion-trigger w-full flex items-start gap-4 sm:gap-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold rounded-sm" aria-expanded="false">
+            <span class="accordion-number text-white/30 font-light text-xl sm:text-2xl w-6 shrink-0 transition-colors duration-300">5</span>
+            <span class="flex-1">
+              <span class="accordion-title block text-white/80 font-semibold text-xl sm:text-2xl tracking-tight transition-colors duration-300">Turnaround Experience</span>
+              <span class="accordion-panel block">
+                <p class="text-white/70 leading-[1.7] text-[15px] sm:text-base mt-4 pr-2 sm:pr-12">
+                  Decades of restructuring experience allow us to identify potential investment risks early. This expertise informs our approach to distressed debt investments, where disciplined underwriting and active engagement are critical to generating returns.
+                </p>
+              </span>
+            </span>
+            <svg class="accordion-chevron shrink-0 mt-1.5 text-white/40" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Strategies -->
+    <section id="strategies" class="bg-white px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <p class="text-gold-deep text-xs font-semibold uppercase tracking-[0.2em] mb-4">What We Do</p>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug mb-12 sm:mb-16 max-w-xl">
+        Investment strategies built for every part of the credit cycle
+      </h2>
+      <div class="grid sm:grid-cols-3 gap-12 sm:gap-10">
+        <div>
+          <h3 class="font-semibold text-lg mb-2">Corporate Credit</h3>
+          <ul class="divide-y divide-navy/10 border-t border-navy/10">
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Senior Loans</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">High Yield Bonds</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Opportunistic Credit</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">CLO Origination</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-2">Structured Credit</h3>
+          <ul class="divide-y divide-navy/10 border-t border-navy/10">
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Credit Relative Value</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Asset-Based Finance</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Dislocated Opportunities</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-2">Private Credit</h3>
+          <ul class="divide-y divide-navy/10 border-t border-navy/10">
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Private Senior Loans</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">European Lending Solutions</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Capital Solutions</li>
+            <li class="py-3.5 text-navy/70 text-[15px] hover:text-navy hover:pl-1.5 transition-[padding,color] duration-300">Hybrid Solutions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news" class="bg-cream px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <p class="text-gold-deep text-xs font-semibold uppercase tracking-[0.2em] mb-4">Latest News</p>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug mb-10 sm:mb-14">From the firm</h2>
+      <div class="divide-y divide-navy/10 border-t border-navy/10 max-w-3xl">
+        <a href="#" class="block py-7 sm:py-8 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-deep rounded-sm">
+          <p class="text-gold-deep text-xs font-semibold uppercase tracking-[0.15em] mb-2">June 11, 2026</p>
+          <p class="flex items-start justify-between gap-4 text-lg sm:text-xl font-medium leading-snug group-hover:text-gold-deep transition-colors duration-300">
+            <span>Beach Point Appoints Louis DiFranco to Launch Insurance Solutions Initiative</span>
+            <svg class="shrink-0 mt-1.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </p>
+        </a>
+        <a href="#" class="block py-7 sm:py-8 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-deep rounded-sm">
+          <p class="text-gold-deep text-xs font-semibold uppercase tracking-[0.15em] mb-2">May 14, 2026</p>
+          <p class="flex items-start justify-between gap-4 text-lg sm:text-xl font-medium leading-snug group-hover:text-gold-deep transition-colors duration-300">
+            <span>Ben Hunsaker on the Asset-Backed Finance Landscape</span>
+            <svg class="shrink-0 mt-1.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </p>
+        </a>
+        <a href="#" class="block py-7 sm:py-8 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-deep rounded-sm">
+          <p class="text-gold-deep text-xs font-semibold uppercase tracking-[0.15em] mb-2">April 24, 2026</p>
+          <p class="flex items-start justify-between gap-4 text-lg sm:text-xl font-medium leading-snug group-hover:text-gold-deep transition-colors duration-300">
+            <span>Beach Point Completes Partial Refinancing of Sandstone Peak III Collateralized Loan Obligation</span>
+            <svg class="shrink-0 mt-1.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-navy-deep px-5 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-10">
+    <div class="flex items-center gap-2.5 mb-14 sm:mb-16">
+      <svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="text-white">
+        <path d="M9 9.5 L13 5.5 L17 9.5 V11 H9 Z" fill="currentColor" />
+        <rect x="10.2" y="11" width="5.6" height="3.6" fill="currentColor" />
+        <path d="M15.6 12.6 L24 10.8 L15.6 9.4 Z" fill="currentColor" opacity="0.55" />
+        <rect x="8" y="14.6" width="10" height="1.6" fill="currentColor" />
+        <path d="M6.6 21 L9.4 16.2 H16.6 L19.4 21 Z" fill="currentColor" />
+      </svg>
+      <span class="text-white font-semibold text-lg tracking-tight">Beach Point Capital</span>
+    </div>
+
+    <div class="grid sm:grid-cols-4 gap-10 sm:gap-8 pb-12 border-b border-white/10">
+      <div>
+        <p class="text-white/40 text-xs font-semibold uppercase tracking-[0.15em] mb-5">Firm</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#about" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">About</a></li>
+          <li><a href="#about" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">History</a></li>
+          <li><a href="#about" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Values</a></li>
+          <li><a href="#about" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Responsibility</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white/40 text-xs font-semibold uppercase tracking-[0.15em] mb-5">Offices</p>
+        <ul class="space-y-3 text-sm">
+          <li class="text-white/60">Los Angeles</li>
+          <li class="text-white/60">New York</li>
+          <li class="text-white/60">London</li>
+          <li class="text-white/60">Dublin</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white/40 text-xs font-semibold uppercase tracking-[0.15em] mb-5">Strategies</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#strategies" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Senior Loans</a></li>
+          <li><a href="#strategies" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">High Yield Bonds</a></li>
+          <li><a href="#strategies" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Capital Solutions</a></li>
+          <li><a href="#strategies" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">View all strategies</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white/40 text-xs font-semibold uppercase tracking-[0.15em] mb-5">Connect</p>
+        <ul class="space-y-3 text-sm mb-5">
+          <li><a href="#contact" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Contact Us</a></li>
+          <li><a href="mailto:info@beachpoint.capital" class="text-white/60 hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">info@beachpoint.capital</a></li>
+        </ul>
+        <a href="#" aria-label="LinkedIn" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-white/70 hover:bg-gold hover:text-navy transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-8 text-xs text-white/40">
+      <p>&copy; 2026 Beach Point Capital Management LP. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Terms of Use</a>
+        <a href="#" class="hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Privacy Policy</a>
+        <a href="#" class="hover:text-gold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm">Disclosures</a>
+      </div>
+    </div>
+
+    <p class="text-white/25 text-[11px] leading-relaxed max-w-4xl pb-4">
+      This material has been prepared for informational purposes only and is not intended as investment advice. It does not constitute an offer to sell or a solicitation of an offer to buy any security. Investing involves significant risk, including the risk of loss.
+    </p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    function closeMenu() {
+      menuToggle.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileMenu.classList.toggle("is-open", isOpen);
+      mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+    });
+
+    document.querySelectorAll("#mobile-menu .nav-link").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    // Accordion: single-open, height-animated via measured scrollHeight.
+    const accordionItems = document.querySelectorAll(".accordion-item");
+
+    function setPanelHeight(item, open) {
+      const panel = item.querySelector(".accordion-panel");
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    }
+
+    accordionItems.forEach((item) => {
+      setPanelHeight(item, item.classList.contains("is-open"));
+      const trigger = item.querySelector(".accordion-trigger");
+      trigger.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+        accordionItems.forEach((other) => {
+          other.classList.remove("is-open");
+          other.querySelector(".accordion-trigger").setAttribute("aria-expanded", "false");
+          setPanelHeight(other, false);
+        });
+        if (willOpen) {
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          setPanelHeight(item, true);
+        }
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      accordionItems.forEach((item) => {
+        if (item.classList.contains("is-open")) setPanelHeight(item, true);
+      });
+    });
+  </script>
+</body>
+</html>
