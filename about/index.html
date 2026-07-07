@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Baer Necessities</title>
+<meta name="description" content="Baer Necessities builds conversion-focused websites for home-service trades — plumbers, electricians, HVAC, roofers, and more. Sites built to book jobs, not win design awards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink: "#000000", bronze: "#6B5A42" }, fontFamily: { display: ["Archivo","sans-serif"], sans: ["Inter","sans-serif"] } } } };
+</script>
+<link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="overflow-x-hidden" style="background:#000;">
+
+<div id="bg-paths" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+  <svg id="bg-svg" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;"></svg>
+</div>
+
+<header class="nav-bar">
+  <a href="/" class="nav-brand">BAER NECESSITIES</a>
+  <nav>
+    <a class="nav-link" href="/services/">Services</a>
+    <a class="nav-link" href="/work/">Work</a>
+    <a class="nav-link" href="/about/" aria-current="page">About</a>
+    <a class="nav-link" href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<main class="relative text-white" style="z-index:1;">
+  <section class="relative w-full px-8 py-20 md:px-16 lg:px-24 overflow-hidden">
+    <div class="glow-blob" style="width:420px;height:420px;top:-5rem;left:-5rem;background:#1FA858;"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <span class="section-pill fade-up">✦ About</span>
+      <h1 class="font-display font-medium text-white mb-6 fade-up" style="font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:0.02em;transition-delay:120ms;">
+        Web design, refined to its <span class="kelp-highlight scroll-highlight text-white">necessities</span>.
+      </h1>
+      <p class="font-sans text-white/60 mb-6 max-w-xl fade-up" style="line-height:1.85;transition-delay:240ms;">
+        Baer Necessities builds websites for home-service businesses that live and die by the phone ringing. We've seen how it usually goes wrong: the site that looks nice but never shows up on Google, the contact form nobody answers, the after-hours call that goes to whoever's site loaded first. We build for the opposite — a site that earns its spot in your service area and turns quote requests into booked jobs.
+      </p>
+      <p class="font-sans text-white/60 mb-6 max-w-xl fade-up" style="line-height:1.85;transition-delay:300ms;">
+        That's why we don't sell websites. We sell what a website is for: more quote requests, more booked jobs, more customers who call you already trusting you.
+      </p>
+      <p class="font-sans text-white/60 mb-10 max-w-xl fade-up" style="line-height:1.85;transition-delay:360ms;">
+        The name is the philosophy. Most sites are bloated with things that impress other designers. We strip everything that doesn't earn its place and keep what does — the necessities.
+      </p>
+      <div class="glass-button-wrap fade-up" style="transition-delay:420ms;">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
+          <div class="btn-colorful-glow" aria-hidden="true"></div>
+          <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
+            Book a Free Strategy Call
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Baer Necessities</span>
+  <a href="tel:8082240029">808-224-0029</a>
+  <span>Serving home-service pros nationwide</span>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>

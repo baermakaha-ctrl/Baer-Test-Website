@@ -23,12 +23,17 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split("?")[0]);
-  let filePath = path.join(ROOT, urlPath === "/" ? "/index.html" : urlPath);
+  let filePath = path.join(ROOT, urlPath);
 
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;
+  }
+
+  // Directory URLs (/, /about/, /services/custom-websites) serve their index.html
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, "index.html");
   }
 
   fs.readFile(filePath, (err, data) => {

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Client Dashboards &amp; Reporting — Baer Necessities</title>
+<meta name="description" content="Simple dashboards and reporting for the trades — see your leads, booked jobs, and revenue at a glance instead of digging through spreadsheets." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink: "#000000", bronze: "#6B5A42" }, fontFamily: { display: ["Archivo","sans-serif"], sans: ["Inter","sans-serif"] } } } };
+</script>
+<link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="overflow-x-hidden" style="background:#000;">
+
+<div id="bg-paths" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+  <svg id="bg-svg" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;"></svg>
+</div>
+
+<header class="nav-bar">
+  <a href="/" class="nav-brand">BAER NECESSITIES</a>
+  <nav>
+    <a class="nav-link" href="/services/" aria-current="page">Services</a>
+    <a class="nav-link" href="/work/">Work</a>
+    <a class="nav-link" href="/about/">About</a>
+    <a class="nav-link" href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<main class="relative text-white" style="z-index:1;">
+  <section class="relative w-full px-8 py-20 md:px-16 lg:px-24 overflow-hidden">
+    <div class="glow-blob" style="width:420px;height:420px;top:-5rem;right:-5rem;background:#1457C2;"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <span class="section-pill fade-up">✦ Client Dashboards &amp; Reporting</span>
+      <h1 class="font-display font-medium text-white mb-6 fade-up" style="font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:0.02em;transition-delay:120ms;">
+        Know what your website is <span class="kelp-highlight scroll-highlight text-white">earning</span> you.
+      </h1>
+      <p class="font-sans text-white/60 mb-6 max-w-xl fade-up" style="line-height:1.85;transition-delay:240ms;">
+        You know your job costs and margins cold. Your website shouldn't be the one part of the business you're guessing about.
+      </p>
+      <p class="font-sans text-white/60 mb-10 max-w-xl fade-up" style="line-height:1.85;transition-delay:300ms;">
+        We build owner dashboards that pull your leads, booked jobs, and revenue data into one view — so "is the website working?" has a number for an answer.
+      </p>
+      <ul class="feature-list fade-up" style="transition-delay:360ms;">
+        <li>Leads and jobs tracked from first click to booked job</li>
+        <li>Job and revenue visibility in one place — no spreadsheet archaeology</li>
+        <li>See which pages and campaigns actually produce jobs</li>
+        <li>A simple monthly report you can read in two minutes</li>
+        <li>Built on the tools you already use — we connect, not replace</li>
+      </ul>
+      <div class="glass-button-wrap fade-up mt-12" style="transition-delay:420ms;">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
+          <div class="btn-colorful-glow" aria-hidden="true"></div>
+          <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
+            Book a Free Strategy Call
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Baer Necessities</span>
+  <a href="tel:8082240029">808-224-0029</a>
+  <a href="/services/">All services</a>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
