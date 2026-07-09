@@ -19,6 +19,8 @@ const MIME = {
   ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
 };
 
 const server = http.createServer((req, res) => {
@@ -36,15 +38,44 @@ const server = http.createServer((req, res) => {
     filePath = path.join(filePath, "index.html");
   }
 
-  fs.readFile(filePath, (err, data) => {
-    if (err) {
+  fs.stat(filePath, (err, stat) => {
+    if (err || !stat.isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain" });
       res.end("Not found");
       return;
     }
-    const ext = path.extname(filePath);
-    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
-    res.end(data);
+    const type = MIME[path.extname(filePath)] || "application/octet-stream";
+
+    // Range support — Safari requires 206 responses to play <video>
+    const range = req.headers.range && req.headers.range.match(/bytes=(\d*)-(\d*)/);
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? parseInt(range[1], 10) : stat.size - parseInt(range[2], 10);
+      const end = range[1] && range[2] ? Math.min(parseInt(range[2], 10), stat.size - 1) : stat.size - 1;
+      if (start >= stat.size || start > end) {
+        res.writeHead(416, { "Content-Range": `bytes */${stat.size}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        "Content-Type": type,
+        "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+        "Content-Length": end - start + 1,
+        "Accept-Ranges": "bytes",
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
+    // Dev server: never let the browser cache non-Range responses (html/css/js),
+    // so a plain reload always runs the latest code. (Video still streams via 206
+    // above, untouched.)
+    res.writeHead(200, {
+      "Content-Type": type,
+      "Content-Length": stat.size,
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "no-store, must-revalidate",
+    });
+    fs.createReadStream(filePath).pipe(res);
   });
 });
 

@@ -40,10 +40,61 @@ body { background: #000000; }
 .nav-link:active { color: rgba(255,255,255,0.85); }
 .nav-link[aria-current="page"] { color: #fff; }
 .nav-brand:focus-visible, .nav-link:focus-visible {
-  outline: 2px solid #1FA858;
+  outline: 2px solid #418EC7;
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* ---- Services dropdown ---- */
+.nav-drop { position: relative; display: inline-block; }
+.nav-drop > .nav-link { display: inline-flex; align-items: center; gap: 0.3em; }
+.nav-drop-caret { transition: transform 0.25s ease; }
+.nav-drop:hover .nav-drop-caret,
+.nav-drop:focus-within .nav-drop-caret { transform: rotate(180deg); }
+/* invisible bridge so the pointer can cross the gap to the menu */
+.nav-drop::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 0.9rem; }
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  min-width: 13.5rem;
+  padding: 0.45rem;
+  background: rgba(10,10,12,0.95);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  z-index: 30;
+}
+.nav-drop:hover .nav-drop-menu,
+.nav-drop:focus-within .nav-drop-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.nav-drop-menu a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  white-space: nowrap;
+  margin: 0;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.nav-drop-menu a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.nav-drop-menu a:active { background: rgba(255,255,255,0.12); }
+.nav-drop-menu a:focus-visible { outline: 2px solid #418EC7; outline-offset: -2px; border-radius: 0.5rem; }
+.nav-drop-menu .nav-drop-all { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.3rem; padding-top: 0.7rem; color: rgba(255,255,255,0.5); }
+@media (prefers-reduced-motion: reduce) { .nav-drop-menu, .nav-drop-caret { transition: none; } }
 
 /* ---- Kelp gradient highlight sweep ---- */
 .kelp-highlight {
@@ -51,7 +102,7 @@ body { background: #000000; }
   display: inline-block;
   padding: 0 0.15em;
   border-radius: 0.35em;
-  background-image: linear-gradient(to right, #1FA858, #1457C2);
+  background-image: linear-gradient(to right, #418EC7, #1457C2);
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
@@ -78,9 +129,9 @@ body { background: #000000; }
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #1FA858;
-  background: rgba(31,168,88,0.1);
-  border: 1px solid rgba(31,168,88,0.25);
+  color: #418EC7;
+  background: rgba(65,142,199,0.1);
+  border: 1px solid rgba(65,142,199,0.25);
   border-radius: 9999px;
   padding: 0.35em 1em;
   margin-bottom: 1.5rem;
@@ -102,12 +153,12 @@ body { background: #000000; }
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 .service-card:hover {
-  border-color: rgba(31,168,88,0.3);
+  border-color: rgba(65,142,199,0.3);
   transform: translateY(-3px);
 }
 .service-card:active { transform: translateY(-1px); }
 .service-card:focus-visible {
-  outline: 2px solid #1FA858;
+  outline: 2px solid #418EC7;
   outline-offset: 3px;
 }
 .feature-list {
@@ -128,7 +179,7 @@ body { background: #000000; }
   content: '✦';
   position: absolute;
   left: 0;
-  color: #1FA858;
+  color: #418EC7;
 }
 .calendar-container {
   width: 100%;
@@ -168,7 +219,7 @@ body { background: #000000; }
 .btn-colorful-glow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, #1FA858, #1457C2);
+  background: linear-gradient(to right, #418EC7, #1457C2);
   opacity: 0.35;
   filter: blur(8px);
   pointer-events: none;
@@ -177,12 +228,12 @@ body { background: #000000; }
 .btn-dark:hover .btn-colorful-glow { opacity: 0.75; }
 .glass-button-wrap:hover .btn-dark { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 12px 40px rgba(0,0,0,0.8); }
 .glass-button-wrap:active .btn-dark { transform: translateY(0); }
-.btn-dark:focus-visible { outline: 2px solid #1FA858; outline-offset: 3px; }
+.btn-dark:focus-visible { outline: 2px solid #418EC7; outline-offset: 3px; }
 .btn-glow {
   position: absolute;
   inset: -6px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #1FA858, #1457C2);
+  background: linear-gradient(90deg, #418EC7, #1457C2);
   opacity: 0.10;
   filter: blur(10px);
   pointer-events: none;
@@ -222,7 +273,7 @@ body { background: #000000; }
 .site-footer a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s ease; }
 .site-footer a:hover { color: #fff; }
 .site-footer a:active { color: rgba(255,255,255,0.85); }
-.site-footer a:focus-visible { outline: 2px solid #1FA858; outline-offset: 3px; border-radius: 2px; }
+.site-footer a:focus-visible { outline: 2px solid #418EC7; outline-offset: 3px; border-radius: 2px; }
 
 /* ---- Reduced motion: disable everything, show final states ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -244,7 +295,7 @@ body { background: #000000; }
 }
 .lead-form input::placeholder, .lead-form textarea::placeholder { color:rgba(255,255,255,0.3); }
 .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus {
-  outline:none; border-color:#1FA858; background:rgba(255,255,255,0.06);
+  outline:none; border-color:#418EC7; background:rgba(255,255,255,0.06);
 }
 .lead-form select { appearance:none; -webkit-appearance:none; cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff88' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
@@ -257,7 +308,18 @@ body { background: #000000; }
   padding:0.85rem 1.6rem;
   transition:transform 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease, background 0.2s ease;
 }
-.lead-form-submit:hover { border-color:#1FA858; background:#161616; transform:translateY(-1px); }
+.lead-form-submit:hover { border-color:#418EC7; background:#161616; transform:translateY(-1px); }
 .lead-form-submit:active { transform:translateY(0); }
-.lead-form-submit:focus-visible { outline:2px solid #1FA858; outline-offset:3px; }
+.lead-form-submit:focus-visible { outline:2px solid #418EC7; outline-offset:3px; }
 .lead-form-note { font-family:"Inter",sans-serif; font-size:0.74rem; color:rgba(255,255,255,0.4); margin:0; }
+
+/* ---- CTA arrow nudge on hover ---- */
+.btn-dark svg { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+.btn-dark:hover svg { transform: translate(2px,-2px); }
+@media (prefers-reduced-motion: reduce) { .btn-dark svg { transition: none; } }
+
+/* ---- Mobile: no hover, so drop the caret ---- */
+@media (max-width: 480px) {
+  .nav-drop-caret { display: none; }
+  .nav-drop::after { display: none; }
+}

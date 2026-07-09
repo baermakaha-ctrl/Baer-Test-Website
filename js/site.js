@@ -62,7 +62,7 @@
           var dist = 40 + Math.random() * 25;
           var tx = Math.cos(angle) * dist;
           var ty = Math.sin(angle) * dist;
-          p.style.cssText = 'position:fixed;left:'+cx+'px;top:'+cy+'px;width:5px;height:5px;border-radius:50%;background:'+(i%2?'#1FA858':'#1457C2')+';pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:transform 0.55s ease-out,opacity 0.55s ease-out;';
+          p.style.cssText = 'position:fixed;left:'+cx+'px;top:'+cy+'px;width:5px;height:5px;border-radius:50%;background:'+(i%2?'#418EC7':'#1457C2')+';pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:transform 0.55s ease-out,opacity 0.55s ease-out;';
           document.body.appendChild(p);
           requestAnimationFrame(function() { requestAnimationFrame(function() {
             p.style.transform = 'translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale(0)';

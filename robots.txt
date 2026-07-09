@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+# Design scratch files — not part of the site
+Disallow: /hero-no-loader.html
+Disallow: /hero-with-loader.html
+Disallow: /hero-palette-preview.html
+Disallow: /hero-palette-preview-2.html
+Disallow: /hero-palette-preview-3.html
+Disallow: /hero-palette-preview-4.html
+Disallow: /index-rebuild.html
+Disallow: /embed/example.html
+
+Sitemap: https://baernecessities.org/sitemap.xml

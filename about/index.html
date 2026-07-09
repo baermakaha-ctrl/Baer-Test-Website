@@ -12,6 +12,7 @@
 <script>
   tailwind.config = { theme: { extend: { colors: { ink: "#000000", bronze: "#6B5A42" }, fontFamily: { display: ["Archivo","sans-serif"], sans: ["Inter","sans-serif"] } } } };
 </script>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
 <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body class="overflow-x-hidden" style="background:#000;">
@@ -23,7 +24,16 @@
 <header class="nav-bar">
   <a href="/" class="nav-brand">BAER NECESSITIES</a>
   <nav>
-    <a class="nav-link" href="/services/">Services</a>
+    <div class="nav-drop">
+    <a class="nav-link" href="/services/">Services <svg class="nav-drop-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+    <div class="nav-drop-menu">
+      <a href="/services/custom-websites/">Custom Websites</a>
+      <a href="/services/landing-pages/">Landing Pages</a>
+      <a href="/services/lead-capture/">Lead Capture &amp; Forms</a>
+      <a href="/services/client-dashboards/">Client Dashboards &amp; Reporting</a>
+      <a class="nav-drop-all" href="/services/">All services &rarr;</a>
+    </div>
+    </div>
     <a class="nav-link" href="/work/">Work</a>
     <a class="nav-link" href="/about/" aria-current="page">About</a>
     <a class="nav-link" href="/contact/">Contact</a>
@@ -32,7 +42,7 @@
 
 <main class="relative text-white" style="z-index:1;">
   <section class="relative w-full px-8 py-20 md:px-16 lg:px-24 overflow-hidden">
-    <div class="glow-blob" style="width:420px;height:420px;top:-5rem;left:-5rem;background:#1FA858;"></div>
+    <div class="glow-blob" style="width:420px;height:420px;top:-5rem;left:-5rem;background:#418EC7;"></div>
     <div class="relative z-10 max-w-3xl mx-auto">
       <span class="section-pill fade-up">✦ About</span>
       <h1 class="font-display font-medium text-white mb-6 fade-up" style="font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:0.02em;transition-delay:120ms;">
@@ -68,5 +78,6 @@
 </footer>
 
 <script src="/js/site.js"></script>
+<script type="module" src="/js/enhance.js"></script>
 </body>
 </html>

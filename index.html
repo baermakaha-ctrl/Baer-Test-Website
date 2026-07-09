@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Baer Necessities — Websites That Book More Jobs for the Trades</title>
+<title>Baer Necessities — Websites That Work as Hard as You Do</title>
 <meta name="description" content="Baer Necessities builds websites that turn browsers into booked jobs for home-service trades — plumbers, electricians, HVAC, roofers, and more. Custom sites, landing pages, lead capture, and reporting." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,8 @@
     },
   };
 </script>
-<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+<link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
 <body class="overflow-x-hidden" style="background:#000;">
 
@@ -37,147 +38,255 @@
        style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;"></svg>
 </div>
 
-<!-- Loader -->
-<div id="loader-screen">
-  <div class="loader" role="status" aria-label="Loading">
-    <span></span>
-    <span class="delay"></span>
+<!-- Sky intro: wordmark assembles in the sky, then the sky wipes top-down to reveal the site -->
+<div id="loader-screen" role="status" aria-label="Loading Baer Necessities"></div>
+<div id="intro-logo-layer" aria-hidden="true">
+  <div class="intro-logo">
+    <div class="intro-line" id="intro-line-1"></div>
+    <div class="intro-line intro-line--sub" id="intro-line-2"></div>
   </div>
 </div>
 
-<!-- Nav -->
-<header class="nav-bar" style="z-index:2;">
-  <a href="/" class="nav-brand">BAER NECESSITIES</a>
-  <nav>
-    <a class="nav-link" href="/services/">Services</a>
-    <a class="nav-link" href="/work/">Work</a>
-    <a class="nav-link" href="/about/">About</a>
-    <a class="nav-link" href="/contact/">Contact</a>
-  </nav>
-</header>
+<!-- Hero: full-bleed construction loop -->
+<section id="hero-section" class="hero-full" style="z-index:1;">
+  <video
+    id="hero-image"
+    class="hero-image--full"
+    autoplay muted loop playsinline
+    poster="images/hero-construction-poster.jpg"
+  >
+    <source src="images/hero-construction.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
 
-<!-- Hero -->
-<section id="hero-section" class="relative flex w-full flex-col overflow-hidden text-white md:flex-row md:h-screen" style="z-index:1;">
+  <!-- Nav over video: logo chip top-left, links top-right -->
+  <header class="nav-bar nav-bar--hero">
+    <a href="/" class="nav-brand logo-chip">BAER NECESSITIES</a>
+    <nav class="nav-chip">
+      <div class="nav-drop">
+      <a class="nav-link" href="/services/" style="margin-left:0;">Services <svg class="nav-drop-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-drop-menu">
+      <a href="/services/custom-websites/">Custom Websites</a>
+      <a href="/services/landing-pages/">Landing Pages</a>
+      <a href="/services/lead-capture/">Lead Capture &amp; Forms</a>
+      <a href="/services/client-dashboards/">Client Dashboards &amp; Reporting</a>
+      <a class="nav-drop-all" href="/services/">All services &rarr;</a>
+    </div>
+      </div>
+      <a class="nav-link" href="/work/">Work</a>
+      <a class="nav-link" href="/about/">About</a>
+      <a class="nav-link" href="/contact/">Contact</a>
+    </nav>
+  </header>
 
-  <!-- Left: content -->
-  <div class="flex w-full flex-col justify-between p-8 md:w-1/2 md:p-12 lg:w-3/5 lg:p-16">
-    <div>
-      <main>
-        <h1 class="hero-stagger font-display font-medium leading-[0.95] tracking-wide text-white" style="font-size: clamp(2.2rem, 6vw, 4rem);">
-          BAER<br /><span id="necessities-highlight" class="kelp-highlight text-white">NECESSITIES</span>
-        </h1>
-        <div class="hero-stagger my-6 h-1 w-20 bg-bronze"></div>
-        <p class="hero-stagger mb-8 max-w-md text-base text-white" style="line-height: 1.7;">
-          Websites that turn browsers into booked jobs — built for plumbers, electricians, and home-service pros.
-        </p>
-        <div id="cta-wrap" class="glass-button-wrap hero-stagger mt-16">
-          <span class="btn-glow" aria-hidden="true"></span>
-          <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
-            <div class="btn-colorful-glow" aria-hidden="true"></div>
-            <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
-              Book a Free Strategy Call
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"/>
-                <polyline points="7 7 17 7 17 17"/>
-              </svg>
-            </span>
-          </a>
-        </div>
-      </main>
+  <!-- Tagline + CTA -->
+  <div class="hero-content">
+    <main class="max-w-3xl">
+      <h1 class="hero-stagger font-display font-medium text-white" style="font-size:clamp(2.3rem,5.5vw,4.2rem);line-height:1.02;letter-spacing:-0.01em;">
+        Websites that <span id="necessities-highlight" class="kelp-highlight text-white">work as hard</span><br />as you do.
+      </h1>
+      <p class="hero-stagger mt-5 mb-8 max-w-md text-base text-white/85" style="line-height:1.7;">
+        Built for plumbers, electricians, and home-service pros — every page tuned to turn browsers into booked jobs.
+      </p>
+      <div id="cta-wrap" class="glass-button-wrap hero-stagger">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
+          <div class="btn-colorful-glow" aria-hidden="true"></div>
+          <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
+            Book a Free Strategy Call
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- Partner statement + service grid -->
+<section class="mesh-ease relative w-full px-8 py-28 md:px-16 lg:px-24" style="z-index:1;">
+  <div class="relative z-10 max-w-6xl mx-auto">
+    <h2 class="fade-up font-display font-medium text-white text-center mx-auto mb-16 max-w-3xl" style="font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:0.01em;line-height:1.15;">
+      We partner with plumbers, electricians, and every trade in between.
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <a class="tile fade-up" href="/services/custom-websites/">
+        <img src="images/tile-slab.jpg" alt="Custom website design preview" loading="lazy" />
+        <div class="tile-tint" aria-hidden="true"></div>
+        <div class="tile-shade" aria-hidden="true"></div>
+        <span class="tile-label">Custom Websites <span class="view">View →</span></span>
+      </a>
+      <a class="tile fade-up" href="/services/landing-pages/" style="transition-delay:80ms;">
+        <img src="images/tile-framing.jpg" alt="Landing page design preview" loading="lazy" />
+        <div class="tile-tint" aria-hidden="true"></div>
+        <div class="tile-shade" aria-hidden="true"></div>
+        <span class="tile-label">Landing Pages <span class="view">View →</span></span>
+      </a>
+      <a class="tile fade-up" href="/services/lead-capture/" style="transition-delay:160ms;">
+        <img src="images/tile-siding.jpg" alt="Lead capture form preview" loading="lazy" />
+        <div class="tile-tint" aria-hidden="true"></div>
+        <div class="tile-shade" aria-hidden="true"></div>
+        <span class="tile-label">Lead Capture &amp; Forms <span class="view">View →</span></span>
+      </a>
+      <a class="tile fade-up" href="/services/client-dashboards/" style="transition-delay:240ms;">
+        <img src="images/tile-finished.jpg" alt="Client dashboard preview" loading="lazy" />
+        <div class="tile-tint" aria-hidden="true"></div>
+        <div class="tile-shade" aria-hidden="true"></div>
+        <span class="tile-label">Client Dashboards &amp; Reporting <span class="view">View →</span></span>
+      </a>
+    </div>
+    <div class="fade-up mt-12 text-center">
+      <a href="/services/" class="inline-block rounded-md bg-cream px-6 py-3 font-sans text-sm font-medium text-ink" style="transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);"
+         onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">See All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Big statement (manifesto) -->
+<section class="relative w-full px-8 py-28 md:px-16 lg:px-24">
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <h2 class="font-display font-medium leading-tight text-white fade-up" style="font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:0.01em;">
+      New job, old job, next job<br />
+      <span class="kelp-highlight scroll-highlight text-white">booked</span>
+    </h2>
+    <p class="font-sans text-white/55 max-w-xl mx-auto mt-6 fade-up" style="line-height:1.85;transition-delay:150ms;">
+      Most sites are built to impress other designers. Yours should book you more jobs.
+    </p>
+  </div>
+</section>
+
+<!-- Cream serif cards: what we do -->
+<section class="relative w-full px-8 py-28 md:px-16 lg:px-24" style="z-index:1;">
+  <div class="relative z-10 max-w-6xl mx-auto">
+    <h2 class="fade-up font-display font-medium text-white text-center mx-auto mb-16 max-w-3xl" style="font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:0.01em;line-height:1.15;">
+      Four things we do well. Nothing else.
+    </h2>
+
+    <div class="card-rail fade-up" id="card-rail">
+      <a class="cream-card" href="/services/custom-websites/">
+        <h3>Built around your trade, your service area, and the jobs you actually want.</h3>
+        <span class="card-foot">Custom Websites <span>View →</span></span>
+      </a>
+      <a class="cream-card" href="/services/landing-pages/">
+        <h3>One page with one job: turning your ad clicks into quote requests.</h3>
+        <span class="card-foot">Landing Pages <span>View →</span></span>
+      </a>
+      <a class="cream-card" href="/services/lead-capture/">
+        <h3>Quote forms, instant estimates, click-to-call. A visitor becomes a scheduled job.</h3>
+        <span class="card-foot">Lead Capture &amp; Forms <span>View →</span></span>
+      </a>
+      <a class="cream-card" href="/services/client-dashboards/">
+        <h3>Leads, booked jobs, and revenue — know exactly what your site earns you.</h3>
+        <span class="card-foot">Client Dashboards <span>View →</span></span>
+      </a>
     </div>
 
-    <footer class="hero-stagger mt-12 w-full">
-      <div class="grid grid-cols-1 gap-6 text-xs text-white sm:grid-cols-3">
-        <div class="flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5 flex-shrink-0 text-bronze">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" x2="22" y1="12" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    <div class="rail-controls fade-up">
+      <div class="rail-track"><div class="rail-progress" id="rail-progress"></div></div>
+      <button class="rail-btn" id="rail-prev" type="button" aria-label="Previous card">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <button class="rail-btn" id="rail-next" type="button" aria-label="Next card">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Bronze CTA band -->
+<section class="bronze-band relative w-full px-8 py-24 md:px-16 lg:px-24" style="z-index:1;">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="fade-up font-display font-medium mb-4" style="font-size:clamp(1.7rem,3.8vw,2.6rem);letter-spacing:0.01em;">
+      Not sure where to start? Start free.
+    </h2>
+    <p class="fade-up font-sans max-w-md mx-auto mb-10 text-cream/85" style="line-height:1.85;transition-delay:120ms;">
+      A free 30-minute audit of what you have now, and exactly what your site needs — and what it doesn't.
+    </p>
+    <div class="glass-button-wrap fade-up" style="transition-delay:240ms;">
+      <span class="btn-glow" aria-hidden="true"></span>
+      <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
+        <div class="btn-colorful-glow" aria-hidden="true"></div>
+        <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
+          Book a Free Strategy Call
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
           </svg>
-          <span>baernecessities.org</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Cream mega footer -->
+<footer class="mega-footer relative w-full px-8 pt-20 pb-10 md:px-16 lg:px-24" style="z-index:1;">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pb-16" style="border-bottom:1px solid rgba(0,0,0,0.15);">
+      <div>
+        <p class="font-display font-semibold" style="font-size:clamp(1.9rem,3.6vw,2.8rem);letter-spacing:0.01em;line-height:1.1;">Baer<br />Necessities</p>
+        <p class="font-sans mt-4 max-w-xs text-sm" style="line-height:1.8;color:rgba(0,0,0,0.65);">
+          Websites that work as hard as you do — built for home-service trades.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+        <div>
+          <p class="footer-col-title">Services</p>
+          <ul class="font-sans text-sm space-y-3">
+            <li><a href="/services/custom-websites/">Custom Websites</a></li>
+            <li><a href="/services/landing-pages/">Landing Pages</a></li>
+            <li><a href="/services/lead-capture/">Lead Capture</a></li>
+            <li><a href="/services/client-dashboards/">Dashboards</a></li>
+          </ul>
         </div>
-        <div class="flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5 flex-shrink-0 text-bronze">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span>808-224-0029</span>
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="font-sans text-sm space-y-3">
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
         </div>
-        <div class="flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5 flex-shrink-0 text-bronze">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          <span>Serving home-service pros nationwide</span>
+        <div>
+          <p class="footer-col-title">Contact</p>
+          <ul class="font-sans text-sm space-y-3">
+            <li><a href="tel:8082240029">808-224-0029</a></li>
+            <li><a href="https://baernecessities.org">baernecessities.org</a></li>
+            <li><span style="color:rgba(0,0,0,0.65);">Serving home-service pros nationwide</span></li>
+          </ul>
         </div>
       </div>
-    </footer>
-  </div>
-
-  <!-- Right: video reveal -->
-  <div id="hero-image-wrap" class="w-full min-h-[300px] bg-ink md:w-1/2 md:h-full lg:w-2/5">
-    <video
-      id="hero-image"
-      class="hero-image w-full h-full object-cover object-center"
-      style="min-height: 300px; display: block;"
-      autoplay muted loop playsinline
-    >
-      <source src="images/hero-kelp.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-
-<!-- Manifesto -->
-<section class="relative w-full px-8 py-28 md:px-16 lg:px-24 overflow-hidden section-fade">
-  <div class="glow-blob" style="width:420px;height:420px;top:-5rem;left:-5rem;background:#1FA858;"></div>
-  <div class="glow-blob" style="width:300px;height:300px;bottom:0;right:2rem;background:#1457C2;"></div>
-  <div class="relative z-10 max-w-3xl mx-auto text-center">
-    <span class="section-pill fade-up">✦ The philosophy</span>
-    <h2 class="font-display font-medium leading-tight text-white mb-6 fade-up" style="font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:0.02em;transition-delay:120ms;">
-      Most sites are built to impress<br />other designers.
-      <span class="kelp-highlight scroll-highlight text-white"> Yours should book you more jobs.</span>
-    </h2>
-    <p class="font-sans text-white/55 max-w-xl mx-auto fade-up" style="line-height:1.85;font-size:1rem;transition-delay:240ms;">
-      We call it necessities because that's the standard. Strip out everything that doesn't earn its place. Keep what does. Build something that works as hard as you do.
-    </p>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="relative w-full px-8 py-28 md:px-16 lg:px-24 overflow-hidden section-fade">
-  <div class="glow-blob" style="width:380px;height:380px;top:50%;right:-5rem;transform:translateY(-50%);background:#1457C2;"></div>
-  <div class="relative z-10 max-w-5xl mx-auto">
-    <span class="section-pill fade-up">✦ What we do</span>
-    <h2 class="font-display font-medium text-white mb-4 fade-up" style="font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:0.02em;transition-delay:120ms;">
-      Four things we do <span class="kelp-highlight scroll-highlight text-white">well</span>.<br />Nothing else.
-    </h2>
-    <p class="font-sans text-white/55 mb-16 max-w-md fade-up" style="line-height:1.85;transition-delay:240ms;">
-      Scope creep is how websites become bloated and over budget. We stay in our lane — and we're very good at what's in it.
-    </p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <a class="service-card" href="/services/custom-websites/">
-        <svg class="mb-5 text-white/60" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <h3 class="font-display font-medium text-white mb-2" style="font-size:1.15rem;letter-spacing:0.02em;">Custom Websites</h3>
-        <p class="font-sans text-white/50" style="font-size:0.9rem;line-height:1.75;">Built from scratch for your trade — designed to rank in your service area and turn visitors into booked jobs.</p>
-      </a>
-      <a class="service-card" href="/services/landing-pages/">
-        <svg class="mb-5 text-white/60" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <h3 class="font-display font-medium text-white mb-2" style="font-size:1.15rem;letter-spacing:0.02em;">Landing Pages</h3>
-        <p class="font-sans text-white/50" style="font-size:0.9rem;line-height:1.75;">One page, one job: turn ad clicks into quote requests. Built for your Google and Facebook campaigns.</p>
-      </a>
-      <a class="service-card" href="/services/lead-capture/">
-        <svg class="mb-5 text-white/60" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
-        <h3 class="font-display font-medium text-white mb-2" style="font-size:1.15rem;letter-spacing:0.02em;">Lead Capture &amp; Forms</h3>
-        <p class="font-sans text-white/50" style="font-size:0.9rem;line-height:1.75;">Quote-request forms, instant-estimate calculators, and click-to-call — so a visitor becomes a scheduled job, not a missed call.</p>
-      </a>
-      <a class="service-card" href="/services/client-dashboards/">
-        <svg class="mb-5 text-white/60" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
-        <h3 class="font-display font-medium text-white mb-2" style="font-size:1.15rem;letter-spacing:0.02em;">Client Dashboards &amp; Reporting</h3>
-        <p class="font-sans text-white/50" style="font-size:0.9rem;line-height:1.75;">See your leads, booked jobs, and revenue at a glance — know exactly what your site is earning you.</p>
-      </a>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 font-sans text-xs" style="color:rgba(0,0,0,0.55);">
+      <span>© 2026 Baer Necessities</span>
+      <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" style="color:#000;font-weight:500;">Book a Free Strategy Call →</a>
     </div>
   </div>
-</section>
+</footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=10"></script>
+<script>
+// Cream card rail: arrows + progress line
+(function () {
+  const rail = document.getElementById("card-rail");
+  const progress = document.getElementById("rail-progress");
+  if (!rail || !progress) return;
+  const card = () => rail.querySelector(".cream-card");
+  const step = () => (card() ? card().offsetWidth + 20 : 400);
+  document.getElementById("rail-prev").addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+  document.getElementById("rail-next").addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+  function update() {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const frac = max > 0 ? rail.scrollLeft / max : 1;
+    const base = rail.clientWidth / rail.scrollWidth;
+    progress.style.width = ((base + (1 - base) * frac) * 100).toFixed(1) + "%";
+  }
+  rail.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>
+<script type="module" src="/js/enhance.js"></script>
 </body>
 </html>
