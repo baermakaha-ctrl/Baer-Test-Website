@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baer Necessities — Websites That Convert</title>
+<meta name="description" content="Baer Necessities builds websites that turn browsers into booked clients. Custom websites, landing pages, lead capture, and client dashboards for businesses that run on bookings." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          charcoal: "#1D1D1D",
+          sky: "#7CA9D6",
+          skylight: "#B9D3E9",
+          cream: "#E8E5D8",
+          brand: "#F51D0A",
+        },
+        fontFamily: {
+          sans: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+          serifcard: ["Times New Roman", "Georgia", "serif"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #1D1D1D; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  /* ---- Nav ---- */
+  .nav-link {
+    font-size: 0.72rem; font-weight: 500;
+    color: rgba(20,20,20,0.75);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover { color: #141414; }
+  .nav-link:active { color: rgba(20,20,20,0.9); }
+  .nav-link:focus-visible { outline: 2px solid #F51D0A; outline-offset: 3px; border-radius: 2px; }
+
+  /* ---- Hero: rotating slides ---- */
+  .hero-slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+    pointer-events: none;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide img.slide-fill { width: 100%; height: 100%; object-fit: cover; }
+  .hero-bear {
+    animation: bearFloat 7s ease-in-out infinite;
+    will-change: transform;
+    width: 100%; max-width: 42rem; padding: 0 1.5rem;
+  }
+  @keyframes bearFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-20px) rotate(1deg); }
+  }
+  .hero-fade { opacity: 0; transform: translateY(14px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  .hero-fade.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- Work feed ---- */
+  .feed-pill {
+    display: inline-flex; align-items: center;
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #fff; background: #2A2A2A;
+    border-radius: 9999px; padding: 0.6em 1.3em;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .feed-pill:hover { background: #3A3A3A; }
+  .feed-pill:active { background: #333; }
+  .feed-pill:focus-visible { outline: 2px solid #E8E5D8; outline-offset: 3px; }
+  .feed-pill.featured { background: #F51D0A; }
+  .feed-pill.featured:hover { background: #D91205; }
+  .feed-card { display: block; position: relative; text-decoration: none; overflow: hidden; border-radius: 0.25rem; background: #262626; }
+  .feed-card img {
+    width: 100%; object-fit: cover; display: block;
+    aspect-ratio: 16/9;
+    transform: scale(1);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .feed-card.half img { aspect-ratio: 4/3; }
+  .feed-card:hover img { transform: scale(1.03); }
+  .feed-card:focus-visible { outline: 2px solid #E8E5D8; outline-offset: 4px; }
+  .feed-caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.78rem; font-weight: 500; color: #fff;
+    background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+  }
+  /* red typographic ticker strip */
+  .ticker {
+    overflow: hidden; background: #F51D0A; border-radius: 0.25rem;
+    padding: 1.1rem 0; white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: tickerScroll 22s linear infinite;
+  }
+  .ticker-track span {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 1.5rem; color: #141414; padding: 0 1.2rem;
+  }
+  @keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ---- Small cream pill (More Work style) ---- */
+  .pill-btn {
+    display: inline-flex; align-items: center;
+    font-size: 0.7rem; font-weight: 500;
+    color: #1D1D1D; background: #E8E5D8;
+    border-radius: 9999px; padding: 0.65em 1.4em;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease;
+  }
+  .pill-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+  .pill-btn:active { transform: translateY(0); }
+  .pill-btn:focus-visible { outline: 2px solid #E8E5D8; outline-offset: 3px; }
+
+  /* ---- Cream stat cards ---- */
+  .cream-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: #E8E5D8; color: #171717;
+    border-radius: 0.5rem; padding: 1.4rem;
+    min-height: 300px;
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .cream-card:hover { transform: translateY(-4px); }
+  .cream-card:active { transform: translateY(-1px); }
+  .cream-card:focus-visible { outline: 2px solid #E8E5D8; outline-offset: 3px; }
+  .cream-card h3 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 400; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .cream-card .card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.68rem; font-weight: 500; color: #333;
+  }
+
+  /* ---- Light blue blob band ---- */
+  .blob-band {
+    position: relative; height: 70vh; min-height: 380px; overflow: hidden;
+    background:
+      radial-gradient(42% 55% at 48% 52%, rgba(108,232,78,0.85) 0%, rgba(108,232,78,0) 100%),
+      radial-gradient(60% 70% at 55% 45%, rgba(140,240,120,0.35) 0%, rgba(140,240,120,0) 100%),
+      linear-gradient(to bottom, #BBD4EE, #C9DDF2);
+  }
+  .blob-band .blob {
+    position: absolute; left: 30%; top: 25%; width: 40%; height: 50%;
+    background: radial-gradient(closest-side, rgba(96,226,66,0.9), rgba(96,226,66,0));
+    filter: blur(40px);
+    animation: blobDrift 14s ease-in-out infinite alternate;
+  }
+  @keyframes blobDrift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(6%, -8%) scale(1.12); }
+  }
+
+  /* ---- Red footer ---- */
+  .footer-red { background: #F51D0A; color: #141414; }
+  .footer-link {
+    font-size: 0.85rem; font-weight: 500;
+    color: #141414; text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+  .footer-link:hover { opacity: 0.65; }
+  .footer-link:active { opacity: 0.8; }
+  .footer-link:focus-visible { outline: 2px solid #141414; outline-offset: 3px; border-radius: 2px; }
+  .footer-cta {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    font-size: 0.8rem; font-weight: 600;
+    color: #fff; background: #141414;
+    border-radius: 9999px; padding: 0.8em 1.8em;
+    text-decoration: none; white-space: nowrap;
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  }
+  .footer-cta:hover { transform: translateY(-2px); }
+  .footer-cta:active { transform: translateY(0); }
+  .footer-cta:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+  .footer-panel {
+    background: #1D1D1D; color: rgba(255,255,255,0.85);
+    border-radius: 0.5rem; padding: 1.6rem;
+    font-size: 0.8rem; line-height: 2;
+  }
+
+  /* ---- Scroll-triggered fade-up ---- */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.25, 0.4, 0.25, 1), transform 0.9s cubic-bezier(0.25, 0.4, 0.25, 1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- Reduced motion ---- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .hero-fade, .fade-up { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body class="overflow-x-hidden bg-charcoal">
+
+<!-- Hero: rotating slides, tiny nav on top -->
+<header class="relative h-screen min-h-[560px] w-full overflow-hidden">
+  <!-- Slide 1: chrome bear on sky blue (live) -->
+  <div class="hero-slide active" style="background:linear-gradient(to bottom, #6E9DCC 0%, #8FB4DC 55%, #B9D3E9 100%);">
+    <img src="images/hero-bear-cutout.png" alt="Chrome bear sculpture floating in a blue sky" class="hero-bear" />
+  </div>
+  <!-- Slide 2: mossy bear on magenta (placeholder — see image-prompts.md #2) -->
+  <div class="hero-slide" style="background:#A4459C;">
+    <img class="slide-fill" src="https://placehold.co/1600x900/A4459C/FFFFFF?text=Hero+2%3A+Moss+Bear" alt="" loading="lazy" />
+  </div>
+  <!-- Slide 3: pink furry bear with chrome claws (placeholder — see image-prompts.md #3) -->
+  <div class="hero-slide" style="background:#D9D9DE;">
+    <img class="slide-fill" src="https://placehold.co/1600x900/D9D9DE/141414?text=Hero+3%3A+Furry+Bear" alt="" loading="lazy" />
+  </div>
+  <!-- Slide 4: campaign film still (placeholder — see image-prompts.md #4) -->
+  <div class="hero-slide" style="background:#E4E0DA;">
+    <img class="slide-fill" src="https://placehold.co/1600x900/E4E0DA/141414?text=Hero+4%3A+Campaign+Still" alt="" loading="lazy" />
+  </div>
+
+  <div class="hero-fade relative z-10 flex items-start justify-between px-5 pt-5 md:px-8 md:pt-6">
+    <a href="/" class="nav-link" style="font-weight:700;color:#F51D0A;">Baer Necessities</a>
+    <nav class="flex items-center gap-4 md:gap-6" aria-label="Main">
+      <a class="nav-link" href="/services/">Services</a>
+      <a class="nav-link" href="/work/">Work</a>
+      <a class="nav-link" href="/about/">About</a>
+      <a class="nav-link" href="/contact/">Contact</a>
+      <a class="nav-link" href="#book">Book a Call</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Work feed: headline, filter pills, full-width media cards -->
+<section class="w-full px-5 py-20 md:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="fade-up mx-auto mb-10 max-w-3xl text-center font-serifcard text-white" style="font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-0.01em;">
+      Turn browsers into booked clients.
+    </h2>
+    <div class="fade-up mb-12 flex flex-wrap items-center justify-center gap-2">
+      <a class="feed-pill featured" href="/services/">Featured</a>
+      <a class="feed-pill" href="/services/custom-websites/">Websites</a>
+      <a class="feed-pill" href="/services/landing-pages/">Landing Pages</a>
+      <a class="feed-pill" href="/services/lead-capture/">Lead Capture</a>
+      <a class="feed-pill" href="/services/client-dashboards/">Dashboards</a>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <!-- Full-width card (image-prompts.md #5) -->
+      <a class="feed-card fade-up" href="/services/custom-websites/">
+        <img src="https://placehold.co/1600x900/262626/8FB4DC?text=Custom+Websites" alt="" loading="lazy" />
+        <span class="feed-caption"><span>Custom Websites</span><span>View &rarr;</span></span>
+      </a>
+
+      <!-- Red typographic ticker strip -->
+      <div class="ticker fade-up" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track">
+          <span>Turn browsers into booked clients</span><span>&#10022;</span>
+        </div>
+      </div>
+
+      <!-- Two-up pair (image-prompts.md #6, #7) -->
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <a class="feed-card half fade-up" href="/services/landing-pages/">
+          <img src="https://placehold.co/800x600/262626/E8E5D8?text=Landing+Pages" alt="" loading="lazy" />
+          <span class="feed-caption"><span>Landing Pages</span><span>View &rarr;</span></span>
+        </a>
+        <a class="feed-card half fade-up" href="/services/lead-capture/" style="transition-delay:100ms;">
+          <img src="https://placehold.co/800x600/262626/6CE84E?text=Lead+Capture" alt="" loading="lazy" />
+          <span class="feed-caption"><span>Lead Capture &amp; Forms</span><span>View &rarr;</span></span>
+        </a>
+      </div>
+
+      <!-- Full-width card (image-prompts.md #8) -->
+      <a class="feed-card fade-up" href="/services/client-dashboards/">
+        <img src="https://placehold.co/1600x900/262626/F51D0A?text=Client+Dashboards" alt="" loading="lazy" />
+        <span class="feed-caption"><span>Client Dashboards &amp; Reporting</span><span>View &rarr;</span></span>
+      </a>
+    </div>
+
+    <div class="fade-up mt-14 text-center">
+      <a class="pill-btn" href="/services/">All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Big centered statement -->
+<section class="w-full px-5 py-24 md:px-8">
+  <h2 class="fade-up mx-auto max-w-2xl text-center font-sans font-medium leading-snug text-white" style="font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-0.01em;">
+    A website isn't done until it's booking appointments.
+  </h2>
+</section>
+
+<!-- Cream outcome cards -->
+<section class="w-full px-5 pb-24 md:px-8 lg:px-12">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-3">
+    <a class="cream-card fade-up" href="/services/landing-pages/">
+      <h3>One page, one job: convert.</h3>
+      <div class="card-foot">
+        <span>Landing Pages</span>
+        <span>View &rarr;</span>
+      </div>
+    </a>
+    <a class="cream-card fade-up" href="/services/lead-capture/" style="transition-delay:120ms;">
+      <h3>Every inquiry, routed straight to you.</h3>
+      <div class="card-foot">
+        <span>Lead Capture</span>
+        <span>View &rarr;</span>
+      </div>
+    </a>
+    <a class="cream-card fade-up" href="/services/client-dashboards/" style="transition-delay:240ms;">
+      <h3>Know what your site is earning you.</h3>
+      <div class="card-foot">
+        <span>Dashboards</span>
+        <span>View &rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Light blue band with green blob -->
+<section class="blob-band" aria-hidden="true">
+  <div class="blob"></div>
+</section>
+
+<!-- Booking -->
+<section id="book" class="w-full px-5 py-24 md:px-8 lg:px-12">
+  <div class="mx-auto max-w-5xl text-center">
+    <h2 class="fade-up font-sans font-medium text-white" style="font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-0.01em;">
+      A free audit, on us.
+    </h2>
+    <p class="fade-up mx-auto mt-5 max-w-md text-sm text-white/70" style="line-height:1.85;transition-delay:120ms;">
+      Thirty minutes. We'll look at what you have now and tell you exactly what your site needs — and what it doesn't. No pitch, no obligation.
+    </p>
+    <div class="fade-up mt-10" style="transition-delay:240ms;">
+      <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="pill-btn" style="font-size:0.85rem;padding:1em 2.4em;">
+        Book Your Free Strategy Call
+        <svg class="ml-2" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Red footer -->
+<footer class="footer-red w-full px-5 pb-6 pt-10 md:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <div class="flex flex-col items-start justify-between gap-5 border-b border-black/20 pb-8 md:flex-row md:items-center">
+      <p class="max-w-sm text-sm font-medium leading-relaxed">
+        Baer Necessities, the web partner behind sites that stay booked. What's next?
+      </p>
+      <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="footer-cta">
+        Book a Free Strategy Call
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 pt-10 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div>
+        <h2 class="font-sans font-semibold leading-none" style="font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-0.02em;">
+          Baer<br />Necessities
+        </h2>
+        <p class="mt-5 max-w-xs text-xs leading-relaxed">
+          Websites, landing pages, lead capture, and reporting for businesses that run on bookings.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-6 text-sm">
+        <nav class="flex flex-col gap-2" aria-label="Footer">
+          <a class="footer-link" href="/services/">Services</a>
+          <a class="footer-link" href="/about/">About</a>
+          <a class="footer-link" href="/contact/">Contact</a>
+        </nav>
+        <nav class="flex flex-col gap-2" aria-label="Footer services">
+          <a class="footer-link" href="/services/custom-websites/">Websites</a>
+          <a class="footer-link" href="/services/landing-pages/">Landing Pages</a>
+          <a class="footer-link" href="/services/lead-capture/">Lead Capture</a>
+          <a class="footer-link" href="/services/client-dashboards/">Dashboards</a>
+        </nav>
+      </div>
+      <div class="footer-panel">
+        <span class="mb-2 block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/50">&bull; Get in touch</span>
+        baernecessities.com<br />
+        808-224-0029<br />
+        Remote — serving clients worldwide
+      </div>
+    </div>
+
+    <div class="pt-10 text-[0.65rem] opacity-70">
+      &copy; 2026 Baer Necessities
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Hero + scroll reveals ─────────────────────────────────────────────
+window.addEventListener("load", () => {
+  document.querySelectorAll(".hero-fade").forEach((el, i) => {
+    setTimeout(() => el.classList.add("visible"), 100 + i * 150);
+  });
+});
+
+// ── Hero slide rotation ───────────────────────────────────────────────
+(function() {
+  var slides = document.querySelectorAll('.hero-slide');
+  if (slides.length < 2) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = 0;
+  setInterval(function() {
+    slides[i].classList.remove('active');
+    i = (i + 1) % slides.length;
+    slides[i].classList.add('active');
+  }, 4500);
+})();
+
+// ── Ticker: repeat content so the -50% loop is seamless ───────────────
+(function() {
+  var track = document.getElementById('ticker-track');
+  if (!track) return;
+  var unit = track.innerHTML;
+  var html = '';
+  for (var i = 0; i < 6; i++) html += unit;
+  track.innerHTML = html + html; // two identical halves
+})();
+
+(function() {
+  if (!window.IntersectionObserver) return;
+  var fadeObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        fadeObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(function(el) { fadeObs.observe(el); });
+})();
+</script>
+
+</body>
+</html>

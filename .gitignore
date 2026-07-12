@@ -1,2 +1,10 @@
 node_modules/
 temporary screenshots/
+.vercel
+.claude/
+*.png
+sunlit-kelp-forest-stockcake.jpg
+ref-shot.mjs
+image-prompts.md
+claude-video/
+embed/

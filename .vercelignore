@@ -1,0 +1,17 @@
+# Non-site assets — never deploy
+claude-video
+temporary screenshots
+Website inspiration 
+Brand_assets
+ponytail
+node_modules
+*.mov
+*.md
+_diag.mjs
+ref-shot.mjs
+screenshot.mjs
+serve.mjs
+package.json
+package-lock.json
+Screenshot*.png
+sunlit-kelp-forest-stockcake.jpg

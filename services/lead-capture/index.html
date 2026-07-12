@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lead Forms &amp; Cost Calculators — Baer Necessities</title>
+<meta name="description" content="Quote-request forms, instant-estimate calculators, and click-to-call — lead capture that turns website visits into booked jobs for the trades." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink: "#000000", bronze: "#6B5A42" }, fontFamily: { display: ["Archivo","sans-serif"], sans: ["Inter","sans-serif"] } } } };
+</script>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+<link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="overflow-x-hidden" style="background:#000;">
+
+<div id="bg-paths" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+  <svg id="bg-svg" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;"></svg>
+</div>
+
+<header class="nav-bar">
+  <a href="/" class="nav-brand">BAER NECESSITIES</a>
+  <nav>
+    <div class="nav-drop">
+    <a class="nav-link" href="/services/" aria-current="page">Services <svg class="nav-drop-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+    <div class="nav-drop-menu">
+      <a href="/services/custom-websites/">Custom Websites</a>
+      <a href="/services/landing-pages/">Landing Pages</a>
+      <a href="/services/lead-capture/">Lead Capture &amp; Forms</a>
+      <a href="/services/client-dashboards/">Client Dashboards &amp; Reporting</a>
+      <a class="nav-drop-all" href="/services/">All services &rarr;</a>
+    </div>
+    </div>
+    <a class="nav-link" href="/work/">Work</a>
+    <a class="nav-link" href="/about/">About</a>
+    <a class="nav-link" href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<main class="relative text-white" style="z-index:1;">
+  <section class="relative w-full px-8 py-20 md:px-16 lg:px-24 overflow-hidden">
+    <div class="glow-blob" style="width:420px;height:420px;top:-5rem;left:-5rem;background:#418EC7;"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <span class="section-pill fade-up">✦ Lead Capture &amp; Forms</span>
+      <h1 class="font-display font-medium text-white mb-6 fade-up" style="font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:0.02em;transition-delay:120ms;">
+        Turn visitors into <span class="kelp-highlight scroll-highlight text-white">quote requests</span>.
+      </h1>
+      <p class="font-sans text-white/60 mb-6 max-w-xl fade-up" style="line-height:1.85;transition-delay:240ms;">
+        Traffic you can't capture is traffic you paid for and lost. Most visitors aren't ready to call — they want to ask a question, check a ballpark price, or request a quote on their own terms.
+      </p>
+      <p class="font-sans text-white/60 mb-10 max-w-xl fade-up" style="line-height:1.85;transition-delay:300ms;">
+        We build the capture points that meet them there, and route every lead straight to wherever you actually work.
+      </p>
+      <ul class="feature-list fade-up" style="transition-delay:360ms;">
+        <li>Quote- and estimate-request forms that ask just enough — and nothing more</li>
+        <li>Instant-estimate calculators that trade a ballpark price for a lead</li>
+        <li>Click-to-call and booking flows connected to how you already schedule</li>
+        <li>Leads delivered to your inbox, phone, or CRM the moment they arrive</li>
+        <li>Spam filtering, so every notification is a real person</li>
+      </ul>
+      <div class="glass-button-wrap fade-up mt-12" style="transition-delay:420ms;">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
+          <div class="btn-colorful-glow" aria-hidden="true"></div>
+          <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
+            Book a Free Strategy Call
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Example lead-capture form. ponytail: native <form> + HTML5 validation; set `action` to a Formspree form ID (or a Vercel Function) to actually receive leads. -->
+      <div class="fade-up mt-20" style="transition-delay:480ms;">
+        <span class="section-pill">✦ Example: quote request</span>
+        <h2 class="font-display font-medium text-white mt-5 mb-6" style="font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:0.02em;">The kind of form we'd wire onto your site.</h2>
+        <form class="lead-form" action="https://formspree.io/f/REPLACE_WITH_FORM_ID" method="POST">
+          <div class="lead-form-row">
+            <label>Name
+              <input type="text" name="name" required autocomplete="name" placeholder="Jane Contractor" />
+            </label>
+            <label>Phone
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="(808) 555-0123" />
+            </label>
+          </div>
+          <div class="lead-form-row">
+            <label>ZIP / service area
+              <input type="text" name="zip" required inputmode="numeric" autocomplete="postal-code" placeholder="96816" />
+            </label>
+            <label>Service needed
+              <select name="service" required>
+                <option value="" disabled selected>Choose one…</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>HVAC / Heating &amp; Cooling</option>
+                <option>Roofing</option>
+                <option>Landscaping</option>
+                <option>Remodeling / Construction</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+          <label>What do you need?
+            <textarea name="message" rows="3" placeholder="Water heater's leaking — need someone out this week."></textarea>
+          </label>
+          <button type="submit" class="lead-form-submit">Request my free quote →</button>
+          <p class="lead-form-note">No spam. A real person replies within one business day.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-links to the other services -->
+  <section class="relative w-full px-8 pb-24 md:px-16 lg:px-24">
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <p class="font-sans text-white/40 mb-6" style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">More ways we book you jobs</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <a class="service-card fade-up" href="/services/custom-websites/">
+        <svg class="mb-4 text-white/60" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+        <h3 class="font-display font-medium text-white mb-1" style="font-size:1rem;letter-spacing:0.02em;">Custom Websites</h3>
+        <p class="font-sans text-white/50" style="font-size:0.85rem;line-height:1.7;">Hand-built around your trade and service area.</p>
+      </a>
+      <a class="service-card fade-up" href="/services/landing-pages/" style="transition-delay:100ms;">
+        <svg class="mb-4 text-white/60" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <h3 class="font-display font-medium text-white mb-1" style="font-size:1rem;letter-spacing:0.02em;">Landing Pages</h3>
+        <p class="font-sans text-white/50" style="font-size:0.85rem;line-height:1.7;">One page, one job: turning clicks into quotes.</p>
+      </a>
+      <a class="service-card fade-up" href="/services/client-dashboards/" style="transition-delay:200ms;">
+        <svg class="mb-4 text-white/60" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        <h3 class="font-display font-medium text-white mb-1" style="font-size:1rem;letter-spacing:0.02em;">Client Dashboards &amp; Reporting</h3>
+        <p class="font-sans text-white/50" style="font-size:0.85rem;line-height:1.7;">Know what your site is earning you.</p>
+      </a>
+      </div>
+      <p class="mt-6"><a href="/services/" class="font-sans text-white/55 hover:text-white" style="font-size:0.85rem;text-decoration:none;transition:color 0.3s ease;">See all services &rarr;</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Baer Necessities</span>
+  <a href="tel:8082240029">808-224-0029</a>
+  <a href="/services/">All services</a>
+</footer>
+
+<script src="/js/site.js"></script>
+<script type="module" src="/js/enhance.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Client Dashboards &amp; Reporting — Baer Necessities</title>
+<meta name="description" content="Simple dashboards and reporting for the trades — see your leads, booked jobs, and revenue at a glance instead of digging through spreadsheets." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink: "#000000", bronze: "#6B5A42" }, fontFamily: { display: ["Archivo","sans-serif"], sans: ["Inter","sans-serif"] } } } };
+</script>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+<link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="overflow-x-hidden" style="background:#000;">
+
+<div id="bg-paths" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+  <svg id="bg-svg" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;"></svg>
+</div>
+
+<header class="nav-bar">
+  <a href="/" class="nav-brand">BAER NECESSITIES</a>
+  <nav>
+    <div class="nav-drop">
+    <a class="nav-link" href="/services/" aria-current="page">Services <svg class="nav-drop-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+    <div class="nav-drop-menu">
+      <a href="/services/custom-websites/">Custom Websites</a>
+      <a href="/services/landing-pages/">Landing Pages</a>
+      <a href="/services/lead-capture/">Lead Capture &amp; Forms</a>
+      <a href="/services/client-dashboards/">Client Dashboards &amp; Reporting</a>
+      <a class="nav-drop-all" href="/services/">All services &rarr;</a>
+    </div>
+    </div>
+    <a class="nav-link" href="/work/">Work</a>
+    <a class="nav-link" href="/about/">About</a>
+    <a class="nav-link" href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<main class="relative text-white" style="z-index:1;">
+  <section class="relative w-full px-8 py-20 md:px-16 lg:px-24 overflow-hidden">
+    <div class="glow-blob" style="width:420px;height:420px;top:-5rem;right:-5rem;background:#1457C2;"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <span class="section-pill fade-up">✦ Client Dashboards &amp; Reporting</span>
+      <h1 class="font-display font-medium text-white mb-6 fade-up" style="font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:0.02em;transition-delay:120ms;">
+        Know what your website is <span class="kelp-highlight scroll-highlight text-white">earning</span> you.
+      </h1>
+      <p class="font-sans text-white/60 mb-6 max-w-xl fade-up" style="line-height:1.85;transition-delay:240ms;">
+        You know your job costs and margins cold. Your website shouldn't be the one part of the business you're guessing about.
+      </p>
+      <p class="font-sans text-white/60 mb-10 max-w-xl fade-up" style="line-height:1.85;transition-delay:300ms;">
+        We build owner dashboards that pull your leads, booked jobs, and revenue data into one view — so "is the website working?" has a number for an answer.
+      </p>
+      <ul class="feature-list fade-up" style="transition-delay:360ms;">
+        <li>Leads and jobs tracked from first click to booked job</li>
+        <li>Job and revenue visibility in one place — no spreadsheet archaeology</li>
+        <li>See which pages and campaigns actually produce jobs</li>
+        <li>A simple monthly report you can read in two minutes</li>
+        <li>Built on the tools you already use — we connect, not replace</li>
+      </ul>
+      <div class="glass-button-wrap fade-up mt-12" style="transition-delay:420ms;">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <a href="https://calendar.app.google/yqSfQvTywwgpD6DH9" target="_blank" rel="noopener" class="btn-dark">
+          <div class="btn-colorful-glow" aria-hidden="true"></div>
+          <span class="relative" style="display:inline-flex;align-items:center;gap:0.4em;">
+            Book a Free Strategy Call
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-links to the other services -->
+  <section class="relative w-full px-8 pb-24 md:px-16 lg:px-24">
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <p class="font-sans text-white/40 mb-6" style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">More ways we book you jobs</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <a class="service-card fade-up" href="/services/custom-websites/">
+        <svg class="mb-4 text-white/60" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+        <h3 class="font-display font-medium text-white mb-1" style="font-size:1rem;letter-spacing:0.02em;">Custom Websites</h3>
+        <p class="font-sans text-white/50" style="font-size:0.85rem;line-height:1.7;">Hand-built around your trade and service area.</p>
+      </a>
+      <a class="service-card fade-up" href="/services/landing-pages/" style="transition-delay:100ms;">
+        <svg class="mb-4 text-white/60" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <h3 class="font-display font-medium text-white mb-1" style="font-size:1rem;letter-spacing:0.02em;">Landing Pages</h3>
+        <p class="font-sans text-white/50" style="font-size:0.85rem;line-height:1.7;">One page, one job: turning clicks into quotes.</p>
+      </a>
+      <a class="service-card fade-up" href="/services/lead-capture/" style="transition-delay:200ms;">
+        <svg class="mb-4 text-white/60" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <h3 class="font-display font-medium text-white mb-1" style="font-size:1rem;letter-spacing:0.02em;">Lead Capture &amp; Forms</h3>
+        <p class="font-sans text-white/50" style="font-size:0.85rem;line-height:1.7;">Forms and click-to-call that book jobs.</p>
+      </a>
+      </div>
+      <p class="mt-6"><a href="/services/" class="font-sans text-white/55 hover:text-white" style="font-size:0.85rem;text-decoration:none;transition:color 0.3s ease;">See all services &rarr;</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Baer Necessities</span>
+  <a href="tel:8082240029">808-224-0029</a>
+  <a href="/services/">All services</a>
+</footer>
+
+<script src="/js/site.js"></script>
+<script type="module" src="/js/enhance.js"></script>
+</body>
+</html>
